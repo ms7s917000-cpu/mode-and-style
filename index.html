@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode & Style - Boutique Tendance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="images/MS.png" alt="MS Logo" class="logo-img">MODE &amp; STYLE
+            </div>
+            <div class="nav-links">
+                <a href="#produits">Produits</a>
+                <a href="#categories">Catégories</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Les Meilleures Tendances</h1>
+            <p>Vêtements, casquettes, bijoux &amp; accessoires — sélectionnés pour vous</p>
+            <a href="#produits" class="hero-btn">Voir les produits</a>
+        </div>
+    </section>
+
+    <!-- FILTRES + RECHERCHE -->
+    <section id="categories" class="filters-section">
+        <div class="container">
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-category="all">Tout</button>
+                <button class="filter-btn" data-category="vetements">Vêtements</button>
+                <button class="filter-btn" data-category="casquettes">Casquettes</button>
+                <button class="filter-btn" data-category="bijoux">Bijoux</button>
+                <button class="filter-btn" data-category="accessoires">Accessoires</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="search" placeholder="🔍 Rechercher un produit...">
+            </div>
+        </div>
+    </section>
+
+    <!-- GRILLE PRODUITS -->
+    <section id="produits" class="products-section">
+        <div class="container">
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits sont injectés automatiquement par script.js -->
+            </div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <p>Aucun produit trouvé. Essaie une autre recherche.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-logo">MODE &amp; STYLE</p>
+            <p class="footer-legal">
+                Ce site contient des liens affiliés. En tant que Partenaire Amazon et affilié Zalando,
+                je perçois une commission sur les achats effectués via mes liens, sans coût supplémentaire pour vous.
+            </p>
+            <p class="footer-copy">© 2026 Mode &amp; Style — Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

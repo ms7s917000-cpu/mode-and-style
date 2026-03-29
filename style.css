@@ -1,0 +1,552 @@
+/* ===========================
+   VARIABLES & RESET
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1a1a2e;
+    --accent: #c084fc;
+    --light: rgba(255,255,255,0.05);
+    --white: #ffffff;
+    --gray: #bbb;
+    --card-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0d0020;
+    color: var(--white);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ── FOND VIOLET ÉTOILÉ ── */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(180,0,255,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(120,0,200,0.3) 0%, transparent 55%),
+        radial-gradient(ellipse at 60% 80%, rgba(200,50,255,0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #0d0020 0%, #1a003a 40%, #0a001a 100%);
+    z-index: -2;
+}
+
+/* ── ÉTOILES ── */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 15%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 35% 10%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 25%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 75% 55%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 85% 10%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 75%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 5% 80%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 90%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 55%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 85%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 30% 70%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 95% 45%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 5%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 20% 90%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 80% 40%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 15%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 3% 30%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 12% 72%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 22% 18%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 33% 48%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 42% 78%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 52% 22%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 58% 68%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 67% 42%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 73% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 82% 62%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 88% 32%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 93% 88%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 7% 48%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 17% 28%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 27% 58%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 37% 88%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 47% 12%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 57% 92%, white 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 63% 52%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 77% 18%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 97% 62%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 8% 22%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 14% 44%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 19% 66%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 24% 88%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 29% 11%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 34% 33%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 39% 55%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 44% 77%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 49% 99%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 54% 4%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 59% 26%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 64% 48%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 69% 70%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 74% 92%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 79% 14%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 84% 36%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 89% 58%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 94% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 99% 2%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 4% 64%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 9% 86%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 16% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 21% 50%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 26% 72%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 31% 94%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 36% 16%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 41% 38%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 46% 60%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 51% 82%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 56% 4%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 61% 46%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 66% 68%, rgba(255,255,255,0.9) 0%, transparent 100%),
+        radial-gradient(1px 1px at 71% 90%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 76% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 81% 34%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 86% 56%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 91% 78%, white 0%, transparent 100%),
+        radial-gradient(1px 1px at 96% 20%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(2px 2px at 18% 3%, rgba(220,180,255,0.9) 0%, transparent 100%),
+        radial-gradient(2px 2px at 48% 47%, rgba(220,180,255,0.8) 0%, transparent 100%),
+        radial-gradient(2px 2px at 78% 93%, rgba(220,180,255,0.9) 0%, transparent 100%),
+        radial-gradient(2px 2px at 92% 18%, rgba(255,220,255,0.8) 0%, transparent 100%),
+        radial-gradient(2px 2px at 38% 63%, rgba(220,180,255,0.9) 0%, transparent 100%),
+        radial-gradient(2px 2px at 68% 37%, rgba(255,220,255,0.8) 0%, transparent 100%),
+        radial-gradient(2px 2px at 13% 53%, rgba(220,180,255,0.7) 0%, transparent 100%),
+        radial-gradient(2px 2px at 83% 7%, rgba(255,220,255,0.9) 0%, transparent 100%);
+    z-index: -1;
+    animation: scintillement 4s ease-in-out infinite alternate;
+}
+
+@keyframes scintillement {
+    0%   { opacity: 0.6; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+.navbar {
+    background: rgba(20,0,50,0.7);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(192,132,252,0.2);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(150,0,255,0.2);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ===========================
+   HERO
+=========================== */
+.hero {
+    background: linear-gradient(135deg, rgba(80,0,150,0.4) 0%, rgba(40,0,100,0.3) 50%, rgba(100,0,200,0.3) 100%);
+    backdrop-filter: blur(4px);
+    color: var(--white);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid rgba(192,132,252,0.15);
+}
+
+.hero-content h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 16px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: var(--white);
+    padding: 8px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 36px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: var(--white);
+    padding: 14px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(192,132,252,0.5);
+}
+
+/* ===========================
+   FILTERS & SEARCH
+=========================== */
+.filters-section {
+    background: rgba(20,0,50,0.65);
+    backdrop-filter: blur(12px);
+    padding: 30px 0;
+    border-bottom: 1px solid rgba(192,132,252,0.2);
+    position: sticky;
+    top: 62px;
+    z-index: 90;
+    box-shadow: 0 2px 20px rgba(100,0,200,0.2);
+}
+
+.filters-section .container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(192,132,252,0.3);
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: #c084fc;
+    color: #c084fc;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    color: var(--white);
+    border-color: transparent;
+}
+
+.search-bar input {
+    border: 2px solid rgba(192,132,252,0.3);
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    width: 260px;
+    background: rgba(255,255,255,0.07);
+    color: white;
+    transition: border-color 0.2s;
+}
+
+.search-bar input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+.search-bar input:focus {
+    border-color: #c084fc;
+}
+
+/* ===========================
+   PRODUCTS GRID
+=========================== */
+.products-section {
+    padding: 50px 0 80px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+/* ===========================
+   PRODUCT CARD
+=========================== */
+.product-card {
+    background: rgba(30,0,60,0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(192,132,252,0.2);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(100,0,200,0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(150,0,255,0.4);
+    border-color: rgba(192,132,252,0.5);
+}
+
+.card-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+    background: #f0f0f0;
+}
+
+.card-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.product-card:hover .card-image-wrapper img {
+    transform: scale(1.07);
+}
+
+.card-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.card-store {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--primary);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+.card-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #ffffff;
+    line-height: 1.4;
+}
+
+.card-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.price-current {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.price-original {
+    font-size: 0.9rem;
+    color: var(--gray);
+    text-decoration: line-through;
+}
+
+.card-btn {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #5b21b6, #7c3aed);
+    color: var(--white);
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.card-btn:hover {
+    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    box-shadow: 0 4px 15px rgba(192,132,252,0.4);
+}
+
+/* ===========================
+   NO RESULTS
+=========================== */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray);
+    font-size: 1.1rem;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+    background: rgba(10,0,30,0.8);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(192,132,252,0.2);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.footer-logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.footer-legal {
+    font-size: 0.8rem;
+    max-width: 700px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.5);
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .filters-section .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-bar input {
+        width: 100%;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .card-image-wrapper {
+        height: 180px;
+    }
+}
